@@ -1,3 +1,2 @@
 @echo off
-cd /d "%~dp0"
-node server.js
+wscript.exe "%~dp0start-service.vbs"

@@ -14,6 +14,11 @@ the Surface tablet's screen brightness via Windows WMI.
 2. Right-click `install.bat` → **Run as administrator**
 3. The service starts immediately and will auto-start on every login
 
+Startup and brightness checks run without opening console windows or taking
+focus. For an existing installation, copy the updated folder, re-run
+`install.bat` as administrator to replace the startup task, then restart the
+tablet so the updated service replaces any older running copy.
+
 ## Enable in the Dashboard
 
 1. Open Settings → **Presence & Wake**

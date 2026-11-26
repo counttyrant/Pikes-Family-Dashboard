@@ -49,11 +49,12 @@ interface Props {
   members: FamilyMember[];
   selectedMemberId: string | null;
   locked?: boolean;
+  initialFilter?: Filter;
 }
 
-export default function StarHistory({ members, selectedMemberId, locked = true }: Props) {
-  const [filter, setFilter] = useState<Filter>('all');
-  const [days, setDays] = useState<number>(30);
+export default function StarHistory({ members, selectedMemberId, locked = true, initialFilter = 'all' }: Props) {
+  const [filter, setFilter] = useState<Filter>(initialFilter);
+  const [days, setDays] = useState<number>(initialFilter === 'spent' ? 0 : 30);
   // Reading the clock during render is impure and makes the date-range filter
   // and "Today/Yesterday" labels unstable across re-renders. Snapshot it and
   // refresh once a minute so the always-on kiosk rolls over correctly.
@@ -103,7 +104,7 @@ export default function StarHistory({ members, selectedMemberId, locked = true }
     <div className="flex flex-col h-full overflow-hidden">
       <div className="flex items-center gap-2 mb-3 flex-shrink-0">
         <History className="w-5 h-5 text-blue-400" />
-        <h3 className="text-lg font-bold text-white">Star History</h3>
+        <h3 className="text-lg font-bold text-white">Points History</h3>
         <span className="text-slate-500 text-sm">
           {selectedMemberId ? memberById.get(selectedMemberId)?.name ?? '' : 'Everyone'}
         </span>

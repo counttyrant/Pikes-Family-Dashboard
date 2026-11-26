@@ -4,6 +4,7 @@
   "description": "Local service to control Surface display brightness for Pikes Family Dashboard",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   }
 }

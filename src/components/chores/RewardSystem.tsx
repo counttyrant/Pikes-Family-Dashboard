@@ -2,7 +2,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
 import { addStickerRecord } from '../../services/storage';
-import { Gift, Plus, Star, X, Lock, Check, Trash2 } from 'lucide-react';
+import { Gift, Plus, Star, X, Lock, Check, Trash2, History } from 'lucide-react';
 
 const REWARD_ICONS = [
   { emoji: '📺', label: 'TV Time' },
@@ -29,9 +29,10 @@ interface RewardSystemProps {
   selectedMemberId: string | null;
   locked?: boolean;
   onActivity?: () => void;
+  onShowHistory: () => void;
 }
 
-export default function RewardSystem({ selectedMemberId, locked = true, onActivity }: RewardSystemProps) {
+export default function RewardSystem({ selectedMemberId, locked = true, onActivity, onShowHistory }: RewardSystemProps) {
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -151,6 +152,14 @@ export default function RewardSystem({ selectedMemberId, locked = true, onActivi
           </div>
         )}
       </div>
+
+      <button
+        onClick={onShowHistory}
+        className="flex items-center justify-center gap-2 px-3 py-2 mb-4 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors text-sm font-medium flex-shrink-0"
+      >
+        <History className="w-4 h-4" />
+        Spending history
+      </button>
 
       {/* selected member balance */}
       {selectedMember && (

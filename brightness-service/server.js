@@ -11,15 +11,17 @@
  */
 
 const http = require('http');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const PORT = process.env.PORT ? parseInt(process.env.PORT) : 3737;
 
 function getCurrentBrightness() {
   try {
-    const out = execSync(
-      'powershell -NoProfile -Command "(Get-WmiObject -Namespace root/wmi -Class WmiMonitorBrightness).CurrentBrightness"',
-      { timeout: 5000 }
+    const out = execFileSync(
+      'powershell.exe',
+      ['-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-Command',
+        '(Get-WmiObject -Namespace root/wmi -Class WmiMonitorBrightness).CurrentBrightness'],
+      { timeout: 5000, windowsHide: true }
     ).toString().trim();
     const level = parseInt(out);
     return isNaN(level) ? null : level;
@@ -30,9 +32,11 @@ function getCurrentBrightness() {
 
 function setScreenBrightness(level) {
   const clamped = Math.max(0, Math.min(100, Math.round(level)));
-  execSync(
-    `powershell -NoProfile -Command "(Get-WmiObject -Namespace root/wmi -Class WmiMonitorBrightnessMethods).WmiSetBrightness(1, ${clamped})"`,
-    { timeout: 5000 }
+  execFileSync(
+    'powershell.exe',
+    ['-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-Command',
+      `(Get-WmiObject -Namespace root/wmi -Class WmiMonitorBrightnessMethods).WmiSetBrightness(1, ${clamped})`],
+    { timeout: 5000, windowsHide: true }
   );
   return clamped;
 }

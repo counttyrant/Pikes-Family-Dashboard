@@ -23,9 +23,9 @@ const AUTO_LOCK_MS = 3 * 60 * 1000;
 
 export default function ChoreChart() {
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
-  const [showHistory, setShowHistory] = useState(false);
+  const [historyView, setHistoryView] = useState<'all' | 'spent' | null>(null);
   const [givePointsMemberId, setGivePointsMemberId] = useState<string | null>(null);
-  const [givePointsAmount, setGivePointsAmount] = useState(5);
+  const [givePointsAmount, setGivePointsAmount] = useState(1);
   const [givePointsRemove, setGivePointsRemove] = useState(false);
   const [givePointsReason, setGivePointsReason] = useState('');
   const [givePointsError, setGivePointsError] = useState('');
@@ -78,7 +78,7 @@ export default function ChoreChart() {
 
   const openGivePoints = (memberId: string) => {
     setGivePointsMemberId(memberId);
-    setGivePointsAmount(5);
+    setGivePointsAmount(1);
     setGivePointsRemove(false);
     setGivePointsReason('');
     setGivePointsError('');
@@ -116,8 +116,8 @@ export default function ChoreChart() {
         </div>
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setShowHistory(true)}
-            title="Star history"
+            onClick={() => setHistoryView('all')}
+            title="Points history"
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors text-sm font-medium"
           >
             <History className="w-5 h-5" />
@@ -197,20 +197,21 @@ export default function ChoreChart() {
             selectedMemberId={selectedMemberId}
             locked={rewardsLocked}
             onActivity={resetAutoLock}
+            onShowHistory={() => setHistoryView('spent')}
           />
         </div>
       </div>
 
       {/* ── Star history modal (portal — renders to body, outside Swiper transform) ── */}
-      {showHistory && createPortal(
+      {historyView && createPortal(
         <div
           className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm p-6"
-          onClick={(e) => e.target === e.currentTarget && setShowHistory(false)}
+          onClick={(e) => e.target === e.currentTarget && setHistoryView(null)}
         >
           <div className="bg-slate-900 rounded-2xl border border-slate-700 shadow-2xl w-full max-w-2xl h-[80vh] flex flex-col p-5">
             <div className="flex items-center justify-end mb-1 flex-shrink-0">
               <button
-                onClick={() => setShowHistory(false)}
+                onClick={() => setHistoryView(null)}
                 className="p-1.5 hover:bg-slate-700 rounded-lg transition-colors"
               >
                 <X size={18} className="text-slate-400" />
@@ -221,6 +222,7 @@ export default function ChoreChart() {
                 members={members}
                 selectedMemberId={selectedMemberId}
                 locked={rewardsLocked}
+                initialFilter={historyView}
               />
             </div>
           </div>
