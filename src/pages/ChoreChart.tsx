@@ -17,9 +17,7 @@ import FamilyMemberCard from '../components/chores/FamilyMember';
 import ChoreList from '../components/chores/ChoreList';
 import RewardSystem from '../components/chores/RewardSystem';
 import StarHistory from '../components/chores/StarHistory';
-
-const PASSCODE = '6554';
-const AUTO_LOCK_MS = 3 * 60 * 1000;
+import { PARENT_PASSCODE, PARENT_AUTO_LOCK_MS } from '../constants/parentControls';
 
 export default function ChoreChart() {
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
@@ -39,7 +37,7 @@ export default function ChoreChart() {
 
   const resetAutoLock = useCallback(() => {
     if (autoLockTimerRef.current) clearTimeout(autoLockTimerRef.current);
-    autoLockTimerRef.current = setTimeout(() => setRewardsLocked(true), AUTO_LOCK_MS);
+    autoLockTimerRef.current = setTimeout(() => setRewardsLocked(true), PARENT_AUTO_LOCK_MS);
   }, []);
 
   useEffect(() => () => { if (autoLockTimerRef.current) clearTimeout(autoLockTimerRef.current); }, []);
@@ -49,7 +47,7 @@ export default function ChoreChart() {
     setPinInput(digits);
     setPinError(false);
     if (digits.length === 4) {
-      if (digits === PASSCODE) {
+      if (digits === PARENT_PASSCODE) {
         setRewardsLocked(false);
         setShowUnlockModal(false);
         setPinInput('');

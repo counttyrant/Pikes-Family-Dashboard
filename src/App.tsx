@@ -11,6 +11,7 @@ import ChoreChart from './pages/ChoreChart'
 import ShoppingNotes from './pages/ShoppingNotes'
 import ActivitiesPage from './pages/ActivitiesPage'
 import RecipesPage from './pages/RecipesPage'
+import SantaList from './pages/SantaList'
 import { SettingsPanel } from './components/settings/SettingsPanel'
 import { AiAssistant } from './components/ai/AiAssistant'
 import { PhotoSlideshow } from './components/widgets/PhotoSlideshow'
@@ -325,6 +326,8 @@ function AppContent() {
         return <ShoppingNotes />;
       case 'activities':
         return <ActivitiesPage />;
+      case 'santa':
+        return <SantaList />;
       case 'recipes':
         return (
           <RecipesPage

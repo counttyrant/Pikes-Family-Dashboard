@@ -13,6 +13,7 @@ import type {
   GoogleUser,
   LocalCalendarEvent,
   Recipe,
+  SantaEntry,
 } from '../types';
 
 class DashboardDB extends Dexie {
@@ -29,6 +30,7 @@ class DashboardDB extends Dexie {
   authUser!: Table<GoogleUser, string>;
   localEvents!: Table<LocalCalendarEvent, string>;
   recipes!: Table<Recipe, string>;
+  santaEntries!: Table<SantaEntry, string>;
 
   constructor() {
     super('PikesFamilyDashboard');
@@ -60,6 +62,10 @@ class DashboardDB extends Dexie {
       authUser: 'email',
       localEvents: 'id, start',
       recipes: 'id, addedAt',
+    });
+
+    this.version(3).stores({
+      santaEntries: 'id, memberId, createdAt',
     });
   }
 }

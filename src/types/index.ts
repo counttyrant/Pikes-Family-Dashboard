@@ -18,6 +18,16 @@ export interface FamilyMember {
   color: string;
 }
 
+export type SantaEntryKind = 'coal' | 'treat';
+
+export interface SantaEntry {
+  id: string;
+  memberId: string;
+  kind: SantaEntryKind;
+  reason: string;
+  createdAt: Date;
+}
+
 /* ── Calendar ─────────────────────────────────────────────────────────── */
 
 export type EventIcon =

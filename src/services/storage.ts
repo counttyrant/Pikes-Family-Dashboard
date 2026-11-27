@@ -1,5 +1,6 @@
 import { db } from '../db';
 import { syncToCloud, deleteFromCloud } from './cloudSync';
+import { DEFAULT_PAGE_ORDER } from '../constants/pages';
 import type {
   DashboardSettings,
   FamilyMember,
@@ -14,6 +15,7 @@ import type {
   GoogleUser,
   LocalCalendarEvent,
   Recipe,
+  SantaEntry,
 } from '../types';
 
 // ---------------------------------------------------------------------------
@@ -57,7 +59,7 @@ const DEFAULT_SETTINGS: DashboardSettings = {
   openaiTtsApiKey: '',
   openaiTtsVoice: 'nova',
   openaiTtsModel: 'tts-1',
-  enabledPages: ['dashboard', 'chores', 'shopping', 'activities', 'recipes'],
+  enabledPages: [...DEFAULT_PAGE_ORDER],
   autoPictureMode: true,
   autoPictureModeTimeout: 300,
   widgetBlur: {},
@@ -153,6 +155,33 @@ export async function updateFamilyMember(
 export async function deleteFamilyMember(id: string): Promise<void> {
   await db.familyMembers.delete(id);
   deleteFromCloud('familyMembers', id).catch(() => {});
+}
+
+// Santa's list stays device-local, separate from the chore points ledger.
+export async function addSantaEntry(
+  entry: Pick<SantaEntry, 'memberId' | 'kind' | 'reason'>,
+): Promise<void> {
+  if (entry.kind !== 'coal' && entry.kind !== 'treat') {
+    throw new Error('Choose coal or a treat.');
+  }
+  const reason = entry.reason.trim();
+  if (reason.length > 240) throw new Error('Keep the reason to 240 characters.');
+
+  await db.transaction('rw', db.familyMembers, db.santaEntries, async () => {
+    if (!await db.familyMembers.get(entry.memberId)) {
+      throw new Error('This family member no longer exists.');
+    }
+    await db.santaEntries.add({
+      ...entry,
+      reason,
+      id: crypto.randomUUID(),
+      createdAt: new Date(),
+    });
+  });
+}
+
+export async function deleteSantaEntry(id: string): Promise<void> {
+  await db.santaEntries.delete(id);
 }
 
 // ---------------------------------------------------------------------------

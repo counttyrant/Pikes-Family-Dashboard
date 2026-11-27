@@ -11,6 +11,7 @@ A beautiful, touch-friendly family command center for a wall-mounted Surface Boo
 - **Photo Slideshow** — rotating background photos with crossfade
 - **Chore Chart** — assign chores, earn stickers/points, leaderboard
 - **Rewards System** — configurable rewards redeemable with points
+- **Santa's List: Naughty or Nice** — Christmas-themed coal and treat totals, optional reasons, and a parent-controlled history
 - **Shopping List** — tap to check off items
 - **Notes Board** — sticky-note style family messages
 - **Countdown** — days until upcoming events
@@ -69,6 +70,18 @@ See the `WallDisplay/` folder for a Python script that uses the webcam to detect
 ## Configuration
 
 All settings are in the gear icon (top-right). Data is stored locally in IndexedDB — no accounts, no subscriptions, no cloud dependency.
+
+### Santa's List
+
+On an existing dashboard, enable **Santa's List: Naughty or Nice** in **Settings > Pages**.
+The page uses the family members already configured in Settings. Children can view
+coal and treat totals; adding or removing entries requires the same passcode as
+Chores. Parent controls lock after three minutes without an update or when the
+browser tab is hidden. This is a household UI lock, not server-side authentication.
+
+Each entry can include a reason. Totals continue until a parent removes entries
+from Santa's notebook; there is no annual reset. Records persist on this browser
+and device only, do not cloud-sync, and do not change chore points.
 
 ## License
 
