@@ -38,11 +38,28 @@
   background: repeating-linear-gradient(45deg, #aa293c 0 12px, #ffe9be 12px 24px);
 }
 
-.santa-total {
-  padding: 18px 8px;
+.santa-jar {
+  min-width: 0;
+  padding: 8px 4px 12px;
   border: 1px solid #ffffff1f;
   border-radius: 16px;
   text-align: center;
+  background: #001f1b66;
+}
+
+.santa-jar-drawing { display: block; width: 100%; max-width: 170px; margin: 0 auto; }
+.santa-jar-caption { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.santa-jar-count { color: #fff1c1; font-size: 2.25rem; font-weight: 800; line-height: 1.15; }
+.santa-jar-overflow { min-height: 1em; color: #d3e8db; font-size: 0.65rem; }
+.santa-jar-piece { animation: santa-piece-appear 220ms ease-out; transform-box: fill-box; transform-origin: center; }
+
+@keyframes santa-piece-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-jar-piece { animation: none; }
 }
 
 .santa-button, .santa-icon-button {

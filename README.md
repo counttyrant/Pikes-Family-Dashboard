@@ -83,6 +83,11 @@ Each entry can include a reason. Totals continue until a parent removes entries
 from Santa's notebook; there is no annual reset. Records persist on this browser
 and device only, do not cloud-sync, and do not change chore points.
 
+Each child has jars that fill with pieces of coal and candy canes, with a gold
+reference line at 10. Jars show up to 12 pieces; larger totals remain visible
+with an overflow count. Pike is hidden from this page only, without removing
+the family profile or any existing records.
+
 ## License
 
 MIT

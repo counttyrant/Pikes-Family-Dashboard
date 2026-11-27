@@ -6,6 +6,7 @@ import { Candy, Gift, Lock, Mountain, Snowflake, Sparkles, TreePine, Unlock, X }
 import { db } from '../db';
 import { PARENT_AUTO_LOCK_MS, PARENT_PASSCODE } from '../constants/parentControls';
 import { addSantaEntry, deleteSantaEntry } from '../services/storage';
+import BehaviorJar from '../components/santa/BehaviorJar';
 import type { FamilyMember, SantaEntryKind } from '../types';
 import '../styles/santa.css';
 
@@ -79,7 +80,9 @@ function EntryDialog({
 }
 
 export default function SantaList() {
-  const members = useLiveQuery(() => db.familyMembers.toArray());
+  const members = useLiveQuery(async () =>
+    (await db.familyMembers.toArray()).filter((member) => member.name.trim().toLowerCase() !== 'pike'),
+  );
   const entries = useLiveQuery(() => db.santaEntries.orderBy('createdAt').reverse().toArray());
   const [locked, setLocked] = useState(true);
   const [showUnlock, setShowUnlock] = useState(false);
@@ -213,7 +216,7 @@ export default function SantaList() {
           <p className="mx-auto mt-3 max-w-xl text-emerald-100">
             Celebrate kind choices, learn from tricky moments. There is always time for a little more kindness.
           </p>
-          <p className="mt-2 text-xs text-emerald-100/70">Running totals until entries are removed. Saved on this device.</p>
+          <p className="mt-2 text-xs text-emerald-100/70">One piece per entry. The gold line marks 10; totals keep counting. Saved on this device.</p>
         </header>
 
         <div className="no-swipe my-6 flex flex-wrap items-center justify-center gap-3">
@@ -281,16 +284,8 @@ export default function SantaList() {
                         <Sparkles className="ml-auto shrink-0 text-amber-200" aria-hidden="true" size={22} />
                       </div>
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="santa-total bg-emerald-950/60">
-                          <Candy className="mx-auto text-amber-200" size={30} aria-hidden="true" />
-                          <p className="my-1 text-4xl font-bold text-amber-100">{total.treat}</p>
-                          <p className="text-sm">Treats</p>
-                        </div>
-                        <div className="santa-total bg-slate-950/50">
-                          <Mountain className="mx-auto text-slate-300" size={30} aria-hidden="true" />
-                          <p className="my-1 text-4xl font-bold">{total.coal}</p>
-                          <p className="text-sm">Coal</p>
-                        </div>
+                        <BehaviorJar kind="treat" count={total.treat} />
+                        <BehaviorJar kind="coal" count={total.coal} />
                       </div>
                       <p className="mt-4 text-center text-sm text-emerald-100">
                         {total.coal + total.treat === 0 ? 'A fresh page of Christmas possibilities.' : 'Every kind choice makes a difference.'}
